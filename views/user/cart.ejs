@@ -1,0 +1,164 @@
+<%- include('../partials/header', { user: user }) %>
+
+<main>
+  <div class="cart-container">
+    <h1>Your Cart</h1>
+
+    <% if (!cart || cart.length === 0) { %>
+      <p class="empty-cart">Your cart is empty.</p>
+    <% } else { %>
+      <table class="cart-table" id="cartTable">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Price (₹)</th>
+            <th>Quantity</th>
+            <th>Subtotal (₹)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% cart.forEach(c => { %>
+            <tr>
+              <td><%= c.item.name %></td>
+              <td class="price"><%= c.item.price %></td>
+              <td>
+                <input type="number" class="qty" value="<%= c.quantity %>" min="1">
+              </td>
+              <td class="row-subtotal"><%= c.item.price * c.quantity %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+
+      <div class="totals">
+        <h3 id="subtotal">Subtotal: ₹<%= totalPrice %></h3>
+        <p class="discount-info">If subtotal is ₹500 or more, you get a 10% discount 🎉</p>
+        <% let discount = totalPrice >= 500 ? Math.floor(totalPrice * 0.1) : 0; %>
+        <h3 id="discount">Discount: ₹<%= discount %></h3>
+        <h3 id="total">Total after discount: ₹<%= totalPrice - discount %></h3>
+      </div>
+
+      <div class="checkout-btn">
+        <a href="/place-order">Go to Place Order</a>
+      </div>
+    <% } %>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>
+
+<style>
+  .cart-container {
+    max-width: 800px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  .cart-container h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #C8102E;
+  }
+
+  .empty-cart {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #777;
+  }
+
+  .cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+  }
+
+  .cart-table th, .cart-table td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: center;
+  }
+
+  .cart-table th {
+    background: #C8102E;
+    color: white;
+  }
+
+  .cart-table td input.qty {
+    width: 60px;
+    padding: 5px;
+    text-align: center;
+  }
+
+  .totals {
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  .totals h3 {
+    margin: 8px 0;
+    color: #333;
+  }
+
+  .discount-info {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 10px;
+  }
+
+  .checkout-btn {
+    text-align: center;
+    margin-top: 25px;
+  }
+
+  .checkout-btn a {
+    display: inline-block;
+    background: #C8102E;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+  }
+
+  .checkout-btn a:hover {
+    background: #a10e26;
+  }
+</style>
+
+<script>
+  const qtyInputs = document.querySelectorAll('.qty');
+  const subtotalEl = document.getElementById('subtotal');
+  const discountEl = document.getElementById('discount');
+  const totalEl = document.getElementById('total');
+
+  function updateTotals() {
+    let subtotal = 0;
+
+    document.querySelectorAll('#cartTable tbody tr').forEach(row => {
+      const priceEl = row.querySelector('.price');
+      const qtyEl = row.querySelector('.qty');
+      const rowSubtotalEl = row.querySelector('.row-subtotal');
+
+      if (priceEl && qtyEl && rowSubtotalEl) {
+        const price = parseFloat(priceEl.textContent) || 0;
+        const qty = parseInt(qtyEl.value) || 1;
+        const rowSubtotal = price * qty;
+        rowSubtotalEl.textContent = rowSubtotal;
+        subtotal += rowSubtotal;
+      }
+    });
+
+    if (subtotalEl) subtotalEl.innerText = "Subtotal: ₹" + subtotal;
+    const discount = subtotal >= 500 ? Math.floor(subtotal * 0.1) : 0;
+    if (discountEl) discountEl.innerText = "Discount: ₹" + discount;
+    if (totalEl) totalEl.innerText = "Total after discount: ₹" + (subtotal - discount);
+  }
+
+  qtyInputs.forEach(input => {
+    input.addEventListener('input', updateTotals);
+  });
+</script>

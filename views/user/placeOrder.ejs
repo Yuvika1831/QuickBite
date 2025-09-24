@@ -1,0 +1,138 @@
+<%- include('../partials/header', { user: user }) %>
+
+<div class="checkout-container">
+  <h1>Checkout</h1>
+
+  <% if (!cartItems || cartItems.length === 0) { %>
+    <p>Your cart is empty.</p>
+  <% } else { %>
+
+    <!-- Order Summary -->
+    <div class="order-summary">
+      <h2>Order Summary</h2>
+      <% let subtotal = totalPrice; %>
+      <% let discount = subtotal >= 500 ? subtotal * 0.1 : 0; %>
+      <% let finalTotal = subtotal - discount; %>
+
+      <p><strong>Subtotal:</strong> ₹<%= subtotal %></p>
+      <p><strong>Discount:</strong> ₹<%= discount %></p>
+      <p class="total"><strong>Total Payable:</strong> ₹<%= finalTotal %></p>
+    </div>
+
+    <!-- Checkout Form -->
+    <form action="/place-order" method="POST" class="checkout-form">
+      <!-- Customer Name -->
+      <div class="form-section">
+        <h2>Customer Details</h2>
+        <input type="text" name="customerName" placeholder="Full Name" required>
+      </div>
+
+      <!-- Delivery Address -->
+      <div class="form-section">
+        <h2>Delivery Address</h2>
+        <textarea name="address" placeholder="Enter your full delivery address" required></textarea>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="form-section">
+        <h2>Contact Information</h2>
+        <input type="text" name="phone" placeholder="Phone Number" required maxlength="10" pattern="\d{10}" id="phone">
+      </div>
+
+      <!-- Payment Method -->
+      <div class="form-section">
+        <h2>Payment Method</h2>
+        <label>
+          <input type="radio" name="paymentMethod" value="upi" required onclick="showPayment('upi')"> UPI
+        </label>
+        <label>
+          <input type="radio" name="paymentMethod" value="card" onclick="showPayment('card')"> Credit/Debit Card
+        </label>
+        <label>
+          <input type="radio" name="paymentMethod" value="cod" onclick="showPayment('cod')"> Cash on Delivery
+        </label>
+
+        <!-- UPI Section (no QR scanner) -->
+        <div id="upi-section" class="payment-section">
+          <input type="text" name="upiId" placeholder="Enter your UPI ID" required>
+         
+        </div>
+
+        <!-- Card Section -->
+        <div id="card-section" class="payment-section">
+          <input type="text" name="cardNumber" placeholder="Card Number" maxlength="16">
+          <input type="text" name="cardName" placeholder="Name on Card">
+          <div class="card-details">
+            <input type="text" name="expiry" placeholder="MM/YY" maxlength="5">
+            <input type="text" name="cvv" placeholder="CVV" maxlength="3">
+          </div>
+        </div>
+
+        <!-- COD Section -->
+        <div id="cod-section" class="payment-section">
+          <p>You can pay in cash once the product is delivered.</p>
+        </div>
+      </div>
+
+      <button type="submit" class="place-order-btn">Place Order</button>
+    </form>
+  <% } %>
+</div>
+
+<%- include('../partials/footer') %>
+
+<style>
+.checkout-container {
+  max-width: 800px;
+  margin: 20px auto;
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+.checkout-container h1 { text-align: center; margin-bottom: 20px; }
+.order-summary { background: #f9f9f9; padding: 15px; border-radius: 10px; margin-bottom: 20px; }
+.order-summary p { margin: 5px 0; }
+.order-summary .total { font-size: 18px; color: #d32f2f; }
+.checkout-form .form-section { margin-bottom: 20px; }
+.checkout-form h2 { margin-bottom: 10px; font-size: 18px; }
+textarea, input, select { width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 6px; }
+.payment-section { display: none; margin-top: 10px; padding: 10px; border: 1px solid #ddd; border-radius: 8px; background: #fdfdfd; }
+.card-details { display: flex; gap: 10px; }
+.place-order-btn { width: 100%; padding: 12px; background: #d32f2f; color: #fff; border: none; border-radius: 8px; font-size: 18px; cursor: pointer; transition: 0.3s; }
+.place-order-btn:hover { background: #b71c1c; }
+</style>
+
+<script>
+  // Validate phone number
+  const checkoutForm = document.querySelector('.checkout-form');
+  const phoneInput = document.getElementById('phone');
+
+  checkoutForm.addEventListener('submit', function(e) {
+    const phoneValue = phoneInput.value.trim();
+    const phoneRegex = /^\d{10}$/;
+
+    if (!phoneRegex.test(phoneValue)) {
+      e.preventDefault();
+      alert('Please enter a valid 10-digit phone number.');
+      phoneInput.focus();
+      return false;
+    }
+  });
+
+  // Payment section toggle
+  function showPayment(method) {
+    document.getElementById('upi-section').style.display = 'none';
+    document.getElementById('card-section').style.display = 'none';
+    document.getElementById('cod-section').style.display = 'none';
+
+    if (method === 'upi') document.getElementById('upi-section').style.display = 'block';
+    if (method === 'card') document.getElementById('card-section').style.display = 'block';
+    if (method === 'cod') document.getElementById('cod-section').style.display = 'block';
+  }
+
+  // Allow only digits in phone input
+  phoneInput.addEventListener('input', function() {
+    this.value = this.value.replace(/\D/g,'');
+  });
+</script>

@@ -1,0 +1,8 @@
+body { font-family: Arial, sans-serif; margin: 0; background: #f6f6f6; }
+.header { background: #ff4d4d; padding: 15px; color: white; }
+.header nav a { color: white; margin-right: 15px; text-decoration: none; }
+.container { padding: 20px; }
+.form label { display:block; margin-top:10px; font-weight: bold; }
+.form input, .form select { width:100%; padding:8px; margin-top:5px; }
+.btn { background:#ff4d4d; color:white; padding:10px 15px; text-decoration:none; border:none; cursor:pointer; margin-top:15px; display:inline-block; }
+.footer { text-align:center; padding:10px; background:#eee; margin-top:20px; }

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - QuickBite</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background-color: #f8f8f8;
+      color: #333;
+    }
+
+    /* Navbar */
+    nav {
+      background: #C8102E;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-right: 15px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    nav .brand {
+      font-weight: bold;
+      font-size: 1.5rem;
+    }
+
+    nav .user-info {
+      display: flex;
+      align-items: center;
+    }
+
+    nav .user-info span {
+      margin-right: 15px;
+    }
+
+    /* Main login content */
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    .form-container {
+      background: rgba(255,255,255,0.95);
+      padding: 45px 40px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      width: 100%;
+      max-width: 450px;
+      text-align: center;
+    }
+
+    .form-container h1 {
+      color: #C8102E;
+      margin-bottom: 30px;
+      font-size: 2rem;
+      font-weight: bold;
+    }
+
+    form label {
+      display: block;
+      text-align: left;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    form input, form select {
+      width: 100%;
+      padding: 12px 14px;
+      margin-bottom: 20px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+
+    form input:focus, form select:focus {
+      border-color: #C8102E;
+      outline: none;
+      box-shadow: 0 0 5px rgba(200,16,46,0.3);
+    }
+
+    button {
+      background-color: #C8102E;
+      color: white;
+      border: none;
+      padding: 14px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      transition: 0.3s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+
+    button:hover {
+      background-color: #A00A20;
+    }
+
+    .form-container p {
+      margin-top: 20px;
+      font-size: 0.95rem;
+    }
+
+    .form-container p a {
+      color: #C8102E;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .form-container p a:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      background: #C8102E;
+      color: white;
+      text-align: center;
+      padding: 25px 20px;
+      margin-top: auto;
+    }
+
+    footer a {
+      color: white;
+      margin: 0 8px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 500px) {
+      nav {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      nav .user-info {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav .user-info span, nav .user-info a {
+        margin-right: 0;
+        margin-bottom: 5px;
+      }
+
+      .form-container {
+        padding: 35px 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="brand">
+      <a href="/">QuickBite</a>
+    </div>
+    <div class="user-info">
+      <a href="/" style="margin-right:20px; color:white; text-decoration:none;">Home</a>
+      <a href="/restaurants">Restaurants</a>
+      <a href="/offers">Offers</a>
+      <a href="/cart">Cart</a>
+
+      <% if (!user) { %>
+        <a href="/auth/login">Login</a>
+        <a href="/auth/register">Register</a>
+      <% } else { %>
+        <span>Hello, <%= user.name %></span>
+        <a href="/auth/logout">Logout</a>
+      <% } %>
+    </div>
+  </nav>
+
+  <!-- Main login form -->
+  <main>
+    <div class="form-container">
+      <h1>Login</h1>
+      <form action="/auth/login" method="POST">
+        <label>Email:</label>
+        <input name="email" type="email" placeholder="Email" required>
+
+        <label>Password:</label>
+        <input name="password" type="password" placeholder="Password" required>
+
+        <label>Role:</label>
+        <select name="role" required>
+          <option value="user">User</option>
+          <option value="admin">Admin</option>
+        </select>
+
+        <button type="submit">Log In</button>
+      </form>
+      <p>Don't have an account? <a href="/auth/register">Register</a></p>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 QuickBite. All Rights Reserved.</p>
+    <div>
+      <a href="#">About Us</a> |
+      <a href="#">Contact</a> |
+      <a href="#">Privacy Policy</a>
+    </div>
+  </footer>
+
+</body>
+</html>

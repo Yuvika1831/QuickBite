@@ -1,0 +1,38 @@
+<%- include('../partials/header', { user: user }) %>
+
+<h1 style="text-align:center; margin-top:20px;"><%= restaurant.name %> Menu</h1>
+
+<% if (typeof addedMessage !== 'undefined') { %>
+  <p style="color:green; text-align:center;"><%= addedMessage %></p>
+<% } %>
+
+<div style="display:flex; flex-wrap:wrap; gap:20px; justify-content:center; margin-top:30px;">
+  <% menuItems.forEach(item => { %>
+    <div style="border:1px solid #ccc; padding:15px; width:250px; text-align:center; border-radius:10px; background:#fff; box-shadow:0 4px 8px rgba(0,0,0,0.1);">
+      
+      <!-- Menu Item Image -->
+      <img src="<%= item.image ? item.image : 'https://via.placeholder.com/250x150?text=No+Image' %>" 
+           alt="<%= item.name %>" 
+           style="width:100%; height:150px; object-fit:cover; border-radius:8px; margin-bottom:10px;">
+
+      <!-- Menu Item Info -->
+      <h3 style="margin:10px 0; color:#333;"><%= item.name %></h3>
+      <p style="color:#666; font-size:14px;"><%= item.description %></p>
+      <p style="color:#444; font-weight:bold;">Price: ₹<%= item.price %></p>
+
+      <!-- Add to Cart Form -->
+      <form action="/cart/add" method="POST" style="margin-top:10px;">
+        <input type="hidden" name="itemId" value="<%= item._id %>">
+        <input type="hidden" name="restaurantId" value="<%= restaurant._id %>">
+        <input type="number" name="quantity" value="1" min="1" style="width:60px; padding:5px;">
+        <button type="submit" style="padding:5px 10px; background:#C8102E; color:white; border:none; border-radius:5px; cursor:pointer;">Add to Cart</button>
+      </form>
+    </div>
+  <% }) %>
+</div>
+
+<div style="text-align:center; margin-top:20px;">
+  <a href="/cart" style="padding:10px 15px; background:#333; color:white; border-radius:5px; text-decoration:none;">Go to Cart</a>
+</div>
+
+<%- include('../partials/footer') %>

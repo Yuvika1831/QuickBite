@@ -1,0 +1,22 @@
+<nav style="background:#C8102E; padding:15px 30px; color:white; display:flex; justify-content:space-between; align-items:center; font-size:18px;">
+  <!-- Logo -->
+  <div>
+    <a href="/" style="color:white; text-decoration:none; font-weight:bold; font-size:22px;">QuickBite</a>
+  </div>
+
+  <!-- Navigation Links -->
+  <div>
+    <a href="/" style="margin-right:20px; color:white; text-decoration:none;">Home</a>
+    <a href="/restaurants" style="margin-right:20px; color:white; text-decoration:none;">Restaurants</a>
+    <a href="/offers" style="margin-right:20px; color:white; text-decoration:none;">Offers</a>
+    <a href="/cart" style="margin-right:20px; color:white; text-decoration:none;">Cart</a>
+
+    <% if (!user) { %>
+      <a href="/auth/login" style="margin-right:20px; color:white; text-decoration:none;">Login</a>
+      <a href="/auth/register" style="margin-right:20px; color:white; text-decoration:none;">Register</a>
+    <% } else { %>
+      <span style="margin-right:20px;">Hello, <%= user.name %></span>
+      <a href="/auth/logout" style="color:white; text-decoration:none;">Logout</a>
+    <% } %>
+  </div>
+</nav>
